@@ -5,8 +5,9 @@ import { useAdmin } from "../../components/admin/AdminContext";
 import { AccionIcono, EstadoStock, ImagenAdmin, fechaAdmin, precioAdmin } from "../../components/admin/ui";
 
 export function TablaProductos({ productos }) {
-  const { esAdministrador } = useTienda();
-  const { pedirEliminacion } = useAdmin();
+    const { sesion, esAdministrador } = useTienda();
+    const { pedirEliminacion } = useAdmin();
+    const puedeEditar = esAdministrador || sesion?.rol === "Vendedor";
   return (
     <table>
       <thead>
@@ -36,15 +37,15 @@ export function TablaProductos({ productos }) {
               <td>
                 <div className="acciones-fila">
                   <AccionIcono to={`/admin/productos/${id}`} texto="Ver producto" icono={Eye} />
-                  {esAdministrador && (
-                    <>
-                      <AccionIcono to={`/admin/productos/${id}/editar`} texto="Editar producto" icono={Pencil} />
-                      <button
-                        type="button" className="boton-icono boton-icono--peligro" aria-label="Eliminar producto"
-                        data-tooltip="Eliminar producto" onClick={(e) => pedirEliminacion("producto", p.id, e.currentTarget)}
-                      ><Trash2 aria-hidden="true" /></button>
-                    </>
-                  )}
+                    {puedeEditar && (
+                        <>
+                            <AccionIcono to={`/admin/productos/${id}/editar`} texto="Editar producto" icono={Pencil} />
+                            <button
+                                type="button" className="boton-icono boton-icono--peligro" aria-label="Eliminar producto"
+                                data-tooltip="Eliminar producto" onClick={(e) => pedirEliminacion("producto", p.id, e.currentTarget)}
+                            ><Trash2 aria-hidden="true" /></button>
+                        </>
+                    )}
                 </div>
               </td>
             </tr>

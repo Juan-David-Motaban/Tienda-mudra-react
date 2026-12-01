@@ -108,7 +108,7 @@ export function TiendaProvider({ children }) {
       })
       .filter(Boolean), [carrito, productos]);
 
-  const totalItems = carrito.reduce((t, i) => t + (Number(i.cant) || 0), 0);
+  const totalItems = resumenCarrito.reduce((t, i) => t + (Number(i.cant) || 0), 0);
   const totalCarrito = resumenCarrito.reduce((t, i) => t + precioFinal(i.producto) * i.cant, 0);
 
   const agregarAlCarrito = useCallback((idProducto, cantidad = 1) => {
@@ -230,8 +230,12 @@ export function TiendaProvider({ children }) {
     if (sesion?.rol !== "Administrador") throw new Error("Tu cuenta no tiene permiso para realizar esta operación.");
   }, [sesion]);
 
+  const exigirGestionProductos = useCallback(() => {
+    if (!ROLES_ADMIN.includes(sesion?.rol)) throw new Error("Tu cuenta no tiene permiso para gestionar productos.");
+  }, [sesion]);
+
   const guardarProducto = useCallback(async (d, idActual = null) => {
-    exigirAdministrador();
+    exigirGestionProductos();
     const errores = erroresProducto(d, productos, categorias.map((c) => c.nombre), idActual);
     if (Object.keys(errores).length) return { errores };
     const producto = {
@@ -252,13 +256,13 @@ export function TiendaProvider({ children }) {
     });
     await cargarDatosPublicos();
     return { producto: guardado };
-  }, [exigirAdministrador, productos, categorias, cargarDatosPublicos]);
+  }, [exigirGestionProductos, productos, categorias, cargarDatosPublicos]);
 
   const eliminarProducto = useCallback(async (id) => {
-    exigirAdministrador();
+    exigirGestionProductos();
     await apiFetch(`/productos/${encodeURIComponent(id)}`, { method: "DELETE" });
     await cargarDatosPublicos();
-  }, [exigirAdministrador, cargarDatosPublicos]);
+  }, [exigirGestionProductos, cargarDatosPublicos]);
 
   const guardarUsuario = useCallback(async (d, runActual = null, inicial = false) => {
     if (inicial) throw new Error("La administración ya está configurada. Inicia sesión.");

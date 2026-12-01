@@ -19,7 +19,8 @@ export default function Listado({ tipo: tipoProp, criticos = false }) {
   const tipo = tipoProp;
   const cfg = CONFIG[criticos ? "criticos" : tipo];
   useAdminPagina(cfg.titulo);
-  const { productos, categorias, usuarios, ordenes, esAdministrador } = useTienda();
+  const { productos, categorias, usuarios, ordenes, sesion, esAdministrador } = useTienda();
+  const puedeCrear = esAdministrador || (tipo === "productos" && sesion?.rol === "Vendedor");
   const [consulta, setConsulta] = useState("");
   const [categoria, setCategoria] = useState("");
   const [stock, setStock] = useState("");
@@ -51,7 +52,7 @@ export default function Listado({ tipo: tipoProp, criticos = false }) {
   return (
     <>
       <Cabecera titulo={cfg.titulo} subtitulo={cfg.subtitulo}>
-        {esAdministrador && cfg.nuevo && !criticos && <EnlaceAdmin to={cfg.nuevo[0]} icono={Plus} primario>{cfg.nuevo[1]}</EnlaceAdmin>}
+        {puedeCrear && cfg.nuevo && !criticos && <EnlaceAdmin to={cfg.nuevo[0]} icono={Plus} primario>{cfg.nuevo[1]}</EnlaceAdmin>}
       </Cabecera>
 
       <div className="filtros">

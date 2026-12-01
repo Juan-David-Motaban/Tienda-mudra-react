@@ -12,7 +12,7 @@ import { AdminContext } from "./AdminContext";
 import { EnlaceAdmin } from "./ui";
 
 // Rutas que un Vendedor puede ver (solo lectura de productos y órdenes).
-const RUTA_VENDEDOR = /^\/admin\/(productos(\/(?!nuevo$)[^/]+)?|ordenes(\/[^/]+)?|perfil)$/;
+const RUTA_VENDEDOR = /^\/admin\/(productos(\/.+)?|ordenes(\/[^/]+)?|perfil)$/;
 
 function Marca({ sesion }) {
   const destino = sesion?.rol === "Vendedor" ? "/admin/productos" : "/admin";

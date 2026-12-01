@@ -78,12 +78,12 @@ function Formulario({ producto }) {
     setErrorArchivo("");
   };
 
-  const enviar = (e) => {
+  const enviar = async (e) => {
     e.preventDefault();
     if (leyendo || errorArchivo) { notificar("Revisa la imagen antes de guardar.", "error"); return; }
     if (!f.validarTodo(e.currentTarget)) return;
     try {
-      const r = guardarProducto(datos(v), producto?.id);
+      const r = await guardarProducto(datos(v), producto?.id);
       if (r.errores) { f.setErrores(r.errores); return; }
       navegar("/admin/productos", { state: { aviso: "Producto guardado correctamente." } });
     } catch (error) {
