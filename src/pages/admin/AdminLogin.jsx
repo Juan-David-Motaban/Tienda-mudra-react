@@ -20,13 +20,13 @@ export default function AdminLogin() {
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
 
-  const enviar = (e) => {
+  const enviar = async (e) => {
     e.preventDefault();
     setError("");
     if (enviando || !f.validarTodo(e.currentTarget)) return;
     setEnviando(true);
     try {
-      const r = iniciarSesion(f.valores.correo, f.valores.contrasena, true);
+      const r = await iniciarSesion(f.valores.correo, f.valores.contrasena, true);
       if (r.error) { setError(r.error); return; }
       navegar(r.usuario.rol === "Vendedor" ? "/admin/productos" : "/admin");
     } catch {
