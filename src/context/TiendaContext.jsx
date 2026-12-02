@@ -155,12 +155,12 @@ export function TiendaProvider({ children }) {
   const vaciarCarrito = useCallback(() => setCarrito([]), []);
 
   const finalizarCompra = useCallback(async (datosCheckout, exito = true) => {
-    if (!carrito.length) throw new Error("El carrito está vacío.");
+    if (!resumenCarrito.length) throw new Error("El carrito está vacío.");
     const orden = await apiFetch("/ordenes", {
       method: "POST",
       body: JSON.stringify({
         datos: datosCheckout,
-        carrito: carrito.map(({ id, cant }) => ({ id, cant })),
+        carrito: resumenCarrito.map(({ id, cant }) => ({ id, cant })),
         exito
       })
     });
@@ -168,7 +168,7 @@ export function TiendaProvider({ children }) {
     if (exito) setCarrito([]);
     await cargarDatosPublicos();
     return orden;
-  }, [carrito, cargarDatosPublicos]);
+  }, [resumenCarrito, cargarDatosPublicos]);
 
   const iniciarSesion = useCallback(async (correo, contrasena, soloAdministracion = false) => {
     try {
